@@ -2,8 +2,19 @@
   "name": "better-mobile-table",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "types": "./dist/better-mobile-table.esm.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/better-mobile-table.esm.d.ts",
+      "import": "./dist/better-mobile-table.esm.js"
+    },
+    "./style.css": "./dist/better-mobile-table.css"
+  },
   "description": "Responsive list-and-detail presentation for existing HTML tables",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/better-mobile-table.js && node --check examples/bootstrap-demo.js && node --check scripts/serve.mjs && node scripts/build.mjs --check",
+    "demo": "node scripts/serve.mjs"
   }
 }

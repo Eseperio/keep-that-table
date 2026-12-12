@@ -1,86 +1,122 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BetterMobileTable Demo</title>
-  <link rel="stylesheet" href="../dist/better-mobile-table.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book collection · Native · BetterMobileTable</title>
+  <link rel="stylesheet" href="../dist/better-mobile-table.css">
+  <link rel="stylesheet" href="./demos.css">
   <style>
-    body { font-family: Arial, sans-serif; margin: 24px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #ddd; padding: 8px; }
+    .demo-width { max-width: 880px; }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .tools select, .tools button, .demo-content input {
+      box-sizing: border-box; border: 1px solid #bdc9db; background: white; color: inherit;
+      border-radius: 8px; padding: 8px 12px; font: inherit; min-height: 44px;
+    }
+    .tools button { margin-inline-start: auto; cursor: pointer; }
+    table { width: 100%; min-width: 540px; border-collapse: collapse; }
+    th, td { padding: 12px; text-align: start; border-bottom: 1px solid #e0e6f0; }
+    tfoot td { border: 0; color: #526179; }
+    a { color: #194fab; }
+    .demo-content input { width: 100%; }
   </style>
 </head>
-<body>
-  <h1>BetterMobileTable Demo</h1>
-  <p><a href="./">All demos</a></p>
-  <label for="demo-language">Language:</label>
-  <select id="demo-language">
-    <option value="en">English</option>
-    <option value="es">Español</option>
-    <option value="auto">Auto detect</option>
-  </select>
+<body class="demo-page">
+  <header class="demo-header">
+    <nav class="demo-width" aria-label="Examples">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"></span>BetterMobileTable</a>
+      <a href="./">All examples</a>
+    </nav>
+  </header>
+  <main class="demo-width">
+    <div class="demo-heading">
+      <div>
+        <div class="demo-version">Native theme</div>
+        <h1>Book collection</h1>
+      </div>
+    </div>
+    <div class="tools">
+      <label for="demo-language">Interface</label>
+      <select id="demo-language">
+        <option value="auto">Auto detect</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+      <button type="button" class="demo-preview" aria-pressed="false">Mobile preview</button>
+    </div>
+    <section class="demo-content" aria-label="Books">
+      <div class="table-responsive">
+        <table data-mobile-table>
+          <thead>
+            <tr>
+              <th scope="col" data-mobile-title data-mobile-sort><a href="?sort=title">Title</a></th>
+              <th scope="col" data-mobile-subtitle>Author</th>
+              <th scope="col" data-mobile-meta>Year</th>
+              <th scope="col" data-mobile-badge>Status</th>
+            </tr>
+            <tr data-mobile-filter-row>
+              <td><input type="search" name="title" placeholder="Find a book" aria-label="Title"></td>
+              <td><input type="search" name="author" placeholder="Find an author" aria-label="Author"></td>
+              <td></td><td></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-mobile-key="1"><td>Persuasion</td><td>Jane Austen</td><td>1817</td><td>Available</td></tr>
+            <tr data-mobile-key="2"><td>Little Women</td><td>Louisa May Alcott</td><td>1868</td><td>On loan</td></tr>
+            <tr data-mobile-key="3"><td>Frankenstein</td><td>Mary Shelley</td><td>1818</td><td>Available</td></tr>
+            <tr data-mobile-key="4"><td>Pride and Prejudice</td><td>Jane Austen</td><td>1813</td><td>On loan</td></tr>
+            <tr data-mobile-empty hidden><td colspan="4">No matching books</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4" data-mobile-footer data-mobile-label="Matching books"><span class="table-label">Matching books </span><span id="matches">4</span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
 
-  <table data-mobile-table>
-    <thead>
-      <tr>
-        <th data-mobile-title data-mobile-sort><a data-mobile-sort-link href="?sort=name">Name</a></th>
-        <th data-mobile-subtitle>Email</th>
-        <th data-mobile-hidden>ID</th>
-        <th>Actions</th>
-      </tr>
-      <tr data-mobile-filter-row>
-        <td data-mobile-filter><input type="text" name="name" placeholder="Filter by name"></td>
-        <td data-mobile-filter><input type="text" name="email" placeholder="Filter by email"></td>
-        <td></td>
-        <td></td>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Juan Perez</td>
-        <td>juan@email.com</td>
-        <td>1</td>
-        <td><a href="#">View</a> <a href="#">Edit</a></td>
-      </tr>
-      <tr>
-        <td>Ana Gomez</td>
-        <td>ana@email.com</td>
-        <td>2</td>
-        <td><a href="#">View</a> <a href="#">Edit</a></td>
-      </tr>
-    </tbody>
-    <tfoot data-mobile-footer data-mobile-label="Totals">
-      <tr>
-        <td>Total customers</td>
-        <td>2</td>
-        <td>--</td>
-        <td>--</td>
-      </tr>
-    </tfoot>
-  </table>
+  <script src="../dist/better-mobile-table.iife.js"></script>
+  <script>
+    const table = document.querySelector('table');
+    const body = table.tBodies[0];
+    const rows = Array.from(body.querySelectorAll('tr[data-mobile-key]'));
+    const empty = body.querySelector('[data-mobile-empty]');
+    const filters = Array.from(table.querySelectorAll('input'));
+    const [view] = BetterMobileTable.init();
 
-  <nav data-mobile-pagination>
-    <a href="#">Previous</a> |
-    <a href="#">1</a> |
-    <a href="#">2</a> |
-    <a href="#">Next</a>
-  </nav>
+    // The page updates its table. The library then reads the new state.
+    function filterBooks() {
+      for (const row of rows) {
+        row.hidden = filters.some((input, i) =>
+          !row.cells[i].textContent.toLowerCase().includes(input.value.toLowerCase().trim()));
+      }
+      const count = rows.filter(row => !row.hidden).length;
+      document.querySelector('#matches').textContent = count;
+      empty.hidden = count !== 0;
+      view.refreshRows();
+    }
 
-  <script type="module">
-    import BetterMobileTable from '../dist/better-mobile-table.esm.js';
+    filters.forEach(input => input.addEventListener('input', filterBooks));
+    table.addEventListener('bmt:clear', filterBooks);
+    table.querySelector('th a').addEventListener('click', event => {
+      event.preventDefault();
+      const heading = event.currentTarget.parentElement;
+      const asc = heading.getAttribute('aria-sort') !== 'ascending';
+      heading.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+      rows.sort((a, b) => (asc ? 1 : -1) * a.cells[0].textContent.localeCompare(b.cells[0].textContent));
+      body.append(...rows);
+      view.refresh();
+    });
 
-    const table = document.querySelector('table[data-mobile-table]');
-    const languagePicker = document.querySelector('#demo-language');
-    let instance;
-
-    const initializeTable = () => {
-      instance?.destroy();
-      instance = new BetterMobileTable(table, { language: languagePicker.value });
-    };
-
-    initializeTable();
-    languagePicker.addEventListener('change', initializeTable);
+    document.querySelector('#demo-language').addEventListener('change', event => {
+      view.setOptions({ language: event.target.value });
+    });
+    document.querySelector('.demo-preview').addEventListener('click', event => {
+      const active = document.querySelector('.demo-content').classList.toggle('is-narrow');
+      event.currentTarget.setAttribute('aria-pressed', String(active));
+      event.currentTarget.textContent = active ? 'Exit preview' : 'Mobile preview';
+      view.setOptions({ breakpointMode: active ? 'container' : 'viewport' });
+    });
   </script>
 </body>
 </html>

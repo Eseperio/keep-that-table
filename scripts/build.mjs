@@ -1,22 +1,41 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-const sourcePath = new URL('../src/better-mobile-table.js', import.meta.url);
-const cssSourcePath = new URL('../src/better-mobile-table.css', import.meta.url);
-const distPath = new URL('../dist/', import.meta.url);
-
-await mkdir(distPath, { recursive: true });
-
-const source = await readFile(sourcePath, 'utf8');
-const esm = source.replace(/\s*if \(typeof window !== 'undefined'\) \{\n  window\.BetterMobileTable = BetterMobileTable;\n\}\n\nexport default BetterMobileTable;\nexport \{ BetterMobileTable \};\s*$/, '\n\nexport default BetterMobileTable;\nexport { BetterMobileTable };\n');
-
-if (esm === source) {
-  throw new Error('Could not remove the source module export block. Update scripts/build.mjs for the current source format.');
+const source = new URL('../src/', import.meta.url);
+const dist = new URL('../dist/', import.meta.url);
+const name = 'better-mobile-table';
+const check = process.argv.includes('--check');
+const script = await readFile(new URL(name + '.js', source), 'utf8');
+const exportsBlock = 'export default BetterMobileTable;\nexport { BetterMobileTable };';
+const moduleText = script.replaceAll('\r\n', '\n').trimEnd();
+if (!moduleText.endsWith(exportsBlock)) {
+  throw new Error('Review the bundle entry point before changing public exports.');
 }
+const body = moduleText.slice(0, -exportsBlock.length);
+const iife = `(function (global) {
+'use strict';
+${body}global.BetterMobileTable = BetterMobileTable;
+})(globalThis);
+`;
 
-const iife = `(function (global) {\n${esm.replace(/\nexport default BetterMobileTable;\nexport \{ BetterMobileTable \};\n?$/, '\n')}\nglobal.BetterMobileTable = BetterMobileTable;\n})(typeof window !== "undefined" ? window : globalThis);\n`;
+const outputs = {
+  'esm.js': script,
+  'iife.js': iife,
+  'css': await readFile(new URL(name + '.css', source), 'utf8'),
+  'esm.d.ts': await readFile(new URL(name + '.d.ts', source), 'utf8'),
+};
 
-await writeFile(new URL('better-mobile-table.esm.js', distPath), esm);
-await writeFile(new URL('better-mobile-table.iife.js', distPath), iife);
-await copyFile(cssSourcePath, new URL('better-mobile-table.css', distPath));
-
-console.log('Built dist/better-mobile-table.{esm.js,iife.js,css}');
+if (!check) await mkdir(dist, { recursive: true });
+for (const [suffix, content] of Object.entries(outputs)) {
+  const file = name + '.' + suffix;
+  const path = new URL(file, dist);
+  if (check) {
+    const current = await readFile(path, 'utf8').catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+      return null;
+    });
+    if (current !== content) throw new Error(`dist/${file} is missing or outdated. Run npm run build.`);
+  } else {
+    await writeFile(path, content);
+  }
+}
+console.log(`${check ? 'Verified' : 'Built'} the ES module, browser script, stylesheet and types in dist/`);

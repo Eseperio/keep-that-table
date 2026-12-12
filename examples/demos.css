@@ -1,0 +1,298 @@
+body.demo-page {
+  margin: 0;
+  background: #f5f7fb;
+  color: #14253c;
+  font: 15px/1.5 system-ui, sans-serif;
+  --accent: #2456b8;
+}
+
+.demo-page[data-bootstrap-version="3"] {
+  font: 14px/1.5 "Helvetica Neue", Arial, sans-serif;
+  --accent: #286090;
+}
+
+.demo-width {
+  width: min(94%, 1280px);
+  margin: auto;
+}
+
+.demo-header {
+  background: #fff;
+  border-bottom: 1px solid #dfe4ed;
+}
+
+.demo-header nav,
+.demo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-header nav {
+  min-height: 64px;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.demo-header a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.demo-header a:hover {
+  text-decoration: underline;
+}
+
+.demo-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #14253c;
+  font-size: 16px;
+  font-weight: 720;
+  letter-spacing: -.4px;
+}
+
+.brand-icon {
+  display: inline-block;
+  background: linear-gradient(90deg, transparent 47%, #fff 47% 54%, transparent 54%),
+    linear-gradient(#fff 22%, transparent 22% 55%, #fff 55% 62%, transparent 62%);
+  border: 5px solid var(--accent);
+  background-color: var(--accent);
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+}
+
+.demo-heading {
+  margin: 32px 0 22px;
+}
+
+.demo-heading h1 {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -.04em;
+  font-weight: 700;
+}
+
+.demo-version {
+  color: var(--accent);
+  letter-spacing: .07em;
+  font-weight: 650;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.demo-heading .settings-toggle,
+.demo-heading .demo-preview {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .demo-heading .demo-preview { display: block; min-height: 44px; margin-inline-start: auto; }
+}
+
+.demo-content.is-narrow {
+  box-sizing: border-box;
+  width: min(390px, 100%);
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .demo-page .demo-preview[aria-pressed="false"] { display: none; }
+  .demo-page .demo-preview[aria-pressed="true"] { display: block; }
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 22px;
+}
+
+.demo-settings,
+.demo-content {
+  min-width: 0;
+  border: 1px solid #dce2ec;
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px #13294906;
+}
+
+.demo-settings {
+  grid-area: 1 / 2;
+}
+
+.demo-content {
+  grid-area: 1 / 1;
+}
+
+.demo-settings h2,
+.demo-page dialog h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.demo-settings label,
+.demo-settings legend,
+.demo-settings output {
+  font: inherit;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.demo-settings form > label,
+.demo-settings legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  float: none;
+  border: 0;
+}
+
+.demo-settings select,
+.demo-settings input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  font-size: 14px;
+  min-height: 32px;
+}
+
+.demo-settings input {
+  accent-color: var(--accent);
+}
+
+.demo-settings output {
+  float: right;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.demo-settings fieldset {
+  margin: 20px 0 18px;
+  padding: 0;
+  border: none;
+}
+
+.demo-settings .demo-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.demo-check input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.demo-page .demo-content:has(.bmt-list-panel) {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.demo-content .table-responsive {
+  overflow-x: auto;
+  margin: 0;
+}
+
+.demo-content .table {
+  margin: 0;
+  min-width: 740px;
+  font-size: 14px;
+}
+
+.demo-content table td {
+  vertical-align: middle;
+  padding-block: 12px;
+}
+
+.demo-content .table td:first-child {
+  font-weight: 600;
+  max-width: 165px;
+}
+
+.demo-content th a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.demo-content th[aria-sort="ascending"] a::after { content: ' ↑'; }
+.demo-content th[aria-sort="descending"] a::after { content: ' ↓'; }
+.demo-content [data-mobile-pagination] { text-align: center; }
+.demo-content .bmt-pagination:has([data-mobile-pagination]:empty) { display: none; }
+.demo-content .pagination {
+  display: inline-flex;
+  margin: 12px auto 0;
+}
+
+.demo-content [data-mobile-pagination]:empty { display: none; }
+.demo-content .bmt-footer { gap: 4px; }
+.demo-content .bmt-footer .table-label { display: none; }
+.demo-content .bmt-footer-title { margin-bottom: 4px; }
+.demo-content .bmt-item-heading { align-items: baseline; }
+.demo-content .bmt-item-meta { color: #526179; }
+.demo-content .bmt-badge { border-radius: 50px; padding: 3px 9px; font-size: 12px; }
+.demo-content .label-success { background: #23724c; }
+.demo-content .label-warning { background: #8d5100; }
+.demo-content .bmt-view-toggle { font-size: .9em; }
+
+.demo-person {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.demo-avatar {
+  grid-row: span 2;
+  background: #e8f0ff;
+  color: #164697;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 50%;
+  align-self: center;
+  font-weight: 650;
+}
+
+.demo-label { display: block; }
+.demo-note { margin: 20px 0 32px; color: #58667c; }
+.demo-page dialog {
+  max-width: 90%;
+  width: 340px;
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+}
+
+.demo-page dialog::backdrop { background: #10233d77; }
+
+@media (max-width: 1050px) {
+  .demo-layout { display: block; }
+  .demo-settings { display: none; margin-bottom: 16px; }
+  .demo-settings.is-open { display: block; }
+  .demo-heading .settings-toggle { display: block; }
+  .demo-settings .demo-check, .demo-settings select, .demo-settings button, .demo-heading .settings-toggle {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .demo-width { width: calc(100% - 32px); }
+  .demo-header nav { font-size: 13px; min-height: 56px; }
+  .demo-header .brand { font-size: 14px; gap: 6px; }
+  .demo-heading { margin: 20px 0 16px; }
+  .demo-heading h1 { font-size: 23px; }
+  .demo-settings select { font-size: 16px; }
+  .demo-content { padding: 6px; }
+}
