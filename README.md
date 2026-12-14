@@ -6,6 +6,18 @@ BetterMobileTable is plain JavaScript with **zero runtime dependencies**. The na
 
 [Native example](examples/basic.html) · [Bootstrap 5](examples/bootstrap-5.html) · [Bootstrap 3](examples/bootstrap-3.html) · [Type definitions](src/better-mobile-table.d.ts) · [Roadmap](ROADMAP.md)
 
+## Bootstrap 5 preview
+
+The same table appears as a list on mobile. Tap a row to open its details and browse records with **Previous** and **Next**.
+
+**Desktop table**
+
+![Bootstrap 5 table on desktop with filters, row actions, and pagination](https://github.com/Eseperio/keep-that-table/releases/download/v1.0.0/bootstrap5-desktop.jpg)
+
+| Mobile list | Mobile record detail |
+| --- | --- |
+| ![The same table displayed as a list on mobile](https://github.com/Eseperio/keep-that-table/releases/download/v1.0.0/bootstrap5-mobile-list.jpg) | ![Record details on mobile with Previous, Next, and Back to list](https://github.com/Eseperio/keep-that-table/releases/download/v1.0.0/bootstrap5-mobile-detail.jpg) |
+
 ## Quick start
 
 Copy the stylesheet and **one** script from [dist/](dist/). Include a viewport meta tag in the document head. Add `data-mobile-table` to an existing table and call `BetterMobileTable.init()` after the markup is available.
