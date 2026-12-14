@@ -1,6 +1,7 @@
 {
   "name": "better-mobile-table",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "types": "./dist/better-mobile-table.esm.d.ts",

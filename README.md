@@ -309,3 +309,7 @@ npm run demo
 Open [the examples](http://127.0.0.1:8000/examples/) and choose **Mobile preview** on desktop or resize the window. To change the port, run `npm run demo -- 8080`. The native demo works offline. The themed demos load Bootstrap 3.4.1 or 5.3.8 CSS from a CDN and need an internet connection.
 
 Edit [src/](src/) and rebuild before committing. The build copies the ES module, stylesheet and type declarations and creates the browser script in [dist/](dist/). Commit the generated files together with their sources. Run `npm run check` in a fresh checkout to check syntax and detect missing or outdated files without rewriting them.
+
+## License
+
+BetterMobileTable is available under the [MIT License](LICENSE).
