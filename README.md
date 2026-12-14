@@ -1,8 +1,24 @@
 # BetterMobileTable
 
-Turn an existing HTML table into a list of records on narrow screens. Tap a row to read all its fields, use its actions, move to the next record or return to the same place in the list. At desktop widths the original table stays in use.
+Keep your existing desktop table and turn it into a list of records on narrow screens. Tap a row to read all its fields, use its actions, move to the next record or return to the same place in the list.
 
-BetterMobileTable is plain JavaScript with **zero runtime dependencies**. The native theme works on its own. Optional Bootstrap 3 and Bootstrap 5 presets use the stylesheet already loaded by the page. Your page owns the data, filtering, sorting, paging and network requests.
+BetterMobileTable is plain JavaScript with **zero runtime dependencies**. Your page owns the data, filtering, sorting, paging and network requests.
+
+**Compatibility**
+
+- **Native** — Plain HTML with the included stylesheet.
+- **Bootstrap 3** — The `bootstrap3` theme uses your existing Bootstrap 3 stylesheet.
+- **Bootstrap 5** — The `bootstrap5` theme uses your existing Bootstrap 5 stylesheet.
+
+**Keywords** · desktop table · responsive HTML table · mobile list · record detail · Bootstrap 3 · Bootstrap 5
+
+## Documentation
+
+- [Installation and quick start](#quick-start) — Copy the built assets and enhance an existing table with a script tag or ES module.
+- [Theme configuration](#choosing-a-theme) — Select the native theme or match the Bootstrap version on your page.
+- [Usage example](#example-with-filters-sorting-and-pagination) — Configure a Bootstrap table with column roles, live search, sorting links and a pager.
+- [API reference](#integration-and-lifecycle) — Look up methods, events and [configuration options](#options).
+- [Run the demos locally](#build-and-run-locally) — Try all three themes and switch between desktop and mobile layouts.
 
 [Native example](examples/basic.html) · [Bootstrap 5](examples/bootstrap-5.html) · [Bootstrap 3](examples/bootstrap-3.html) · [Type definitions](src/better-mobile-table.d.ts) · [Roadmap](ROADMAP.md)
 
@@ -20,7 +36,11 @@ The same table appears as a list on mobile. Tap a row to open its details and br
 
 ## Quick start
 
-Copy the stylesheet and **one** script from [dist/](dist/). Include a viewport meta tag in the document head. Add `data-mobile-table` to an existing table and call `BetterMobileTable.init()` after the markup is available.
+1. Copy `better-mobile-table.css` and **one** JavaScript build from [dist/](dist/) or the [release ZIP](https://github.com/Eseperio/keep-that-table/releases/download/v1.0.0/better-mobile-table-1.0.0-dist.zip). The examples below use `/assets/` as the destination.
+2. Include the stylesheet and viewport meta tag in the document head.
+3. Add `data-mobile-table` to your table. Load the script and call `BetterMobileTable.init()` after the table is in the document.
+
+### Script tag example
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +93,9 @@ Load the page's CSS first, then `better-mobile-table.css`. Use a single Bootstra
 
 Keep existing classes on the table, inputs, selects and status elements. Put `.table-responsive` or its breakpoint variant directly around the table. The mobile view appears **outside** that scrolling wrapper, within the surrounding form. Set shared typography, direction and CSS variables on a common ancestor. Bootstrap JavaScript and jQuery are unnecessary.
 
-For a page with several tables, prefer a stable wrapper for each one. The following markup also illustrates the column keys used in the configuration example.
+### Example with filters, sorting and pagination
+
+Load Bootstrap 5 CSS and the library assets as described above. Mark up the table with stable column keys and identify its pager with `data-mobile-for`. For a page with several tables, give each table its own wrapper and pager.
 
 ```html
 <section id="directory" data-mobile-scope>
